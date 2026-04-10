@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Printing Shop System</h2>
+        <a href="/">Dashboard</a>
+        <a href="/add_order">Add Order</a>
+        <a href="/orders">Orders</a>
+    </div>
+
+    <div class="main">
+        <h2>Dashboard</h2>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>Total Orders</h3>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <h2>{{ completed }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <h2>{{ pending }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Revenue</h3>
+                <h2>₹{{ revenue }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Printing Shop System</h2>
+        <a href="/">Dashboard</a>
+        <a href="/add_order">Add Order</a>
+        <a href="/orders">Orders</a>
+    </div>
+
+    <div class="main">
+
+        <h2>Orders</h2>
+
+        <form method="GET">
+            <input type="text" name="search" placeholder="Search name" value="{{ search }}">
+
+            <select name="status">
+                <option value="">All</option>
+                {% for s in statuses %}
+                <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Apply</button>
+        </form>
+
+        <br>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price (₹)</th>
+                <th>Total (₹)</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for order in orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[2] }}</td>
+                <td>{{ order[3] }}</td>
+                <td>{{ order[4] }}</td>
+                <td>{{ order[5] }}</td>
+
+                <td>
+                    <form action="/update_status/{{ order[0] }}" method="POST">
+                        <select name="status" onchange="this.form.submit()">
+                            {% for s in statuses %}
+                            <option value="{{ s }}" {% if s == order[6] %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </td>
+
+                <td>{{ order[7] }}</td>
+
+                <td>
+                    <a class="button" href="/delete/{{ order[0] }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
